@@ -52,6 +52,22 @@ func (p *prompter) GetTemplate(ctx context.Context, path string, vars *map[strin
 	return result, nil
 }
 
+func (p *prompter) GetMessages(ctx context.Context, path string, vars *map[string]any) ([]Message, error) {
+	tmpl, err := p.GetTemplate(ctx, path, vars)
+	if err != nil {
+		return nil, err
+	}
+
+	messages := make([]Message, len(tmpl.Messages))
+	for i, msg := range tmpl.Messages {
+		messages[i] = Message{
+			Role:    msg.Role,
+			Content: msg.Content,
+		}
+	}
+	return messages, nil
+}
+
 func (p *prompter) ListTemplates(ctx context.Context, prefix string) ([]string, error) {
 	cfg, err := configs.GetConfig()
 	if err != nil {

@@ -1,14 +1,7 @@
-// Package provider implements AI provider interfaces
+// Package types defines AI provider types
 // Author: Done-0
 // Created: 2025-08-31
-package provider
-
-import "context"
-
-type Provider interface {
-	Chat(ctx context.Context, req *ChatRequest) (*ChatResponse, error)
-	ChatStream(ctx context.Context, req *ChatRequest) (<-chan *ChatStreamResponse, error)
-}
+package types
 
 // Request types
 type ChatRequest struct {
@@ -46,6 +39,7 @@ type Usage struct {
 	PromptTokens     int `json:"prompt_tokens"`
 	CompletionTokens int `json:"completion_tokens"`
 	TotalTokens      int `json:"total_tokens"`
+	ReasoningTokens  int `json:"reasoning_tokens,omitempty"`
 }
 
 // Stream response types

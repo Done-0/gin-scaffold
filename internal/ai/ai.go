@@ -7,19 +7,20 @@ import (
 	"github.com/Done-0/gin-scaffold/configs"
 	"github.com/Done-0/gin-scaffold/internal/ai/internal"
 	"github.com/Done-0/gin-scaffold/internal/ai/internal/provider"
+	"github.com/Done-0/gin-scaffold/internal/ai/internal/types"
 )
 
 type (
 	AIManager          = internal.Manager
-	ChatRequest        = provider.ChatRequest
-	ChatResponse       = provider.ChatResponse
-	ChatStreamResponse = provider.ChatStreamResponse
-	Choice             = provider.Choice
-	Message            = provider.Message
-	MessageDelta       = provider.MessageDelta
+	ChatRequest        = types.ChatRequest
+	ChatResponse       = types.ChatResponse
+	ChatStreamResponse = types.ChatStreamResponse
+	Choice             = types.Choice
+	Message            = types.Message
+	MessageDelta       = types.MessageDelta
 	Provider           = provider.Provider
-	StreamChoice       = provider.StreamChoice
-	Usage              = provider.Usage
+	StreamChoice       = types.StreamChoice
+	Usage              = types.Usage
 )
 
 // New creates a new AI manager instance

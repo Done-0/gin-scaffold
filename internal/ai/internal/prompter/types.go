@@ -11,6 +11,7 @@ import (
 
 type Prompter interface {
 	GetTemplate(ctx context.Context, path string, vars *map[string]any) (*Template, error)
+	GetMessages(ctx context.Context, path string, vars *map[string]any) ([]Message, error)
 	ListTemplates(ctx context.Context, prefix string) ([]string, error)
 	CreateTemplate(ctx context.Context, path string, tmpl *Template) error
 	UpdateTemplate(ctx context.Context, path string, tmpl *Template) error
